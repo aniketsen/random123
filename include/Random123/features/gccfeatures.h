@@ -137,7 +137,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef R123_USE_SSE
 /* There's no point in trying to compile SSE code in Random123
    unless SSE2 is available. */
-#ifdef __SSE2__
+#if defined(__SSE2__) && !defined(__CUDACC__)
 #define R123_USE_SSE 1
 #else
 #define R123_USE_SSE 0
